@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okan Erünsal · AI films</title>
+<meta name="description" content="Okan Erünsal, director. AI short films planned like a live-action shoot: script, 3D previz in Blender, then, for most shots, an approved first frame before any video.">
+<link rel="canonical" href="https://kaltfilm.github.io/ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaltfilm.github.io/ai/">
+<meta property="og:title" content="Okan Erünsal · AI films">
+<meta property="og:description" content="Director. AI short films planned like a live-action shoot: script, 3D previz in Blender, then, for most shots, an approved first frame before any video.">
+<meta property="og:image" content="https://kaltfilm.github.io/ai/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Okan Erünsal, AI films. A still from GAG (Bird Terror).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Okan Erünsal · AI films">
+<meta name="twitter:description" content="Director. AI short films planned like a live-action shoot: script, 3D previz in Blender, then, for most shots, an approved first frame before any video.">
+<meta name="twitter:image" content="https://kaltfilm.github.io/ai/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0c; --bg2:#161512; --ink:#ece6da; --soft:#c9c2b6; --dim:#8f887d; --line:#2a2723; --acc:#d6a24e;
+  --serif:'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --pad:clamp(20px, 5vw, 72px);
+  --max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+[data-lang="en"] .tr, [data-lang="tr"] .en{display:none !important}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));background:linear-gradient(to bottom, rgba(15,14,12,.85), rgba(15,14,12,0));}
+.nav .brand{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
+.nav ul a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid rgba(236,230,218,.35);border-radius:2px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font:600 11px/1 var(--sans);letter-spacing:.12em;padding:7px 9px;color:var(--soft)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--acc)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(15,14,12,.96) 0%, rgba(15,14,12,.55) 38%, rgba(15,14,12,.12) 70%, rgba(15,14,12,.35) 100%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(40px,8vh,88px)}
+.eyebrow{font:500 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+h1{font:400 clamp(58px, 11vw, 168px)/.9 var(--serif);letter-spacing:-.015em;margin:0 0 22px}
+.hero .line{font:400 clamp(21px, 2.4vw, 32px)/1.3 var(--serif);max-width:900px;margin:0;color:var(--ink)}
+.hero .cap{position:absolute;right:var(--pad);top:74px;z-index:1;font:400 11px/1.4 var(--sans);letter-spacing:.08em;color:rgba(236,230,218,.6);text-align:right;max-width:46vw}
+
+/* sections */
+section{max-width:var(--max);margin:0 auto;padding:clamp(64px,10vw,128px) var(--pad) 0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:16px;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0}
+.sh span{font:400 12px/1 var(--sans);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+
+/* films */
+.film{margin-bottom:clamp(64px,9vw,112px)}
+.film figure{margin:0 0 26px;background:#000;overflow:hidden}
+.film figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.film .body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px)}
+.film h3{font:400 clamp(38px,5vw,64px)/.98 var(--serif);margin:0 0 6px}
+.film h3 small{display:block;font:italic 400 clamp(20px,2.2vw,28px)/1.2 var(--serif);color:var(--soft);margin-top:8px}
+.meta{font:500 12px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}
+.desc{font-size:17px;line-height:1.6;color:var(--ink);margin:0 0 18px;max-width:640px}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;font-size:14.5px;line-height:1.5}
+dt{font:500 11px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+dd{margin:0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:12px 16px;border:1px solid rgba(236,230,218,.4);color:var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.acc{border-color:var(--acc);color:var(--acc)}
+.btn.acc:hover{background:var(--acc);color:var(--bg)}
+.note{font-size:13.5px;color:var(--dim);margin:16px 0 0}
+
+/* sopa */
+.sopa{background:var(--bg2);max-width:none;padding-left:0;padding-right:0;margin-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,8vw,104px)}
+.sopa .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sopa figure{margin:0 0 12px}
+.sopa figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sopa .fc{font-size:12.5px;color:var(--dim);margin:0 0 30px}
+.sopa blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:2px solid var(--acc);font:italic 400 clamp(20px,2vw,26px)/1.35 var(--serif);color:var(--ink);max-width:640px}
+
+/* method */
+.lead{font:400 clamp(34px,5vw,64px)/1.02 var(--serif);margin:0 0 18px}
+.lead em{color:var(--acc);font-style:italic}
+.intro{font:400 clamp(19px,1.9vw,24px)/1.4 var(--serif);color:var(--soft);max-width:860px;margin:0 0 clamp(36px,5vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:clamp(48px,7vw,88px)}
+.step{padding:16px 18px 0 0;border-right:1px solid var(--line);margin-right:18px}
+.step:last-child{border-right:0;margin-right:0}
+.step .n{font:400 12px/1 var(--sans);color:var(--dim);letter-spacing:.1em}
+.step h4{font:400 24px/1.1 var(--serif);margin:10px 0 8px}
+.step p{font-size:13.5px;line-height:1.5;color:var(--soft);margin:0}
+.step.key h4{color:var(--acc)}
+.pair{margin:0 0 clamp(44px,6vw,72px)}
+.pair .pm{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:12px}
+.pair .pf{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif)}
+.pair .pc{font:500 11.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frames figure{margin:0;position:relative;background:#000;overflow:hidden}
+.frames img{width:100%;height:100%;object-fit:cover}
+.r219{aspect-ratio:1600/686}
+.r169{aspect-ratio:16/9}
+.tag{position:absolute;left:10px;top:10px;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:6px 8px 5px;background:rgba(15,14,12,.8);color:var(--ink)}
+.tag.f{color:var(--acc)}
+.pair p{font-size:15px;line-height:1.55;color:var(--soft);margin:12px 0 0;max-width:900px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about img{width:100%;aspect-ratio:900/940;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.about p{font-size:17px;line-height:1.65;margin:0 0 16px;color:var(--ink);max-width:680px}
+
+/* contact */
+.contact .big{font:400 clamp(30px,5.2vw,72px)/1.05 var(--serif);margin:0 0 26px;word-break:break-word}
+.contact .big a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact .big a:hover{border-color:var(--acc)}
+.contact ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px;font-size:16px}
+.contact ul a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.contact ul a:hover{color:var(--ink)}
+footer{width:calc(100% - 2 * var(--pad));max-width:calc(var(--max) - 2 * var(--pad));margin:clamp(72px,10vw,128px) auto 0;padding:18px 0 36px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--dim)}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+  .step{border-right:0;margin-right:0;border-top:1px solid var(--line);padding:14px 14px 18px 0}
+}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .film .body, .about{grid-template-columns:1fr}
+  .about img{max-width:340px}
+  .frames{grid-template-columns:1fr;gap:8px}
+  .hero .cap{top:auto;bottom:10px;right:auto;left:var(--pad);text-align:left;max-width:none}
+  .hero .in{padding-bottom:64px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:10px}
+  .desc,.about p{font-size:16px}
+}
+@media (max-width:420px){
+  .steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">Okan Erünsal</a>
+  <ul>
+    <li><a href="#films"><span class="en">Films</span><span class="tr">Filmler</span></a></li>
+    <li><a href="#sopa">Sopa</a></li>
+    <li><a href="#method"><span class="en">Method</span><span class="tr">Yöntem</span></a></li>
+    <li><a href="#about"><span class="en">About</span><span class="tr">Hakkında</span></a></li>
+    <li><a href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="en" aria-pressed="true">EN</button>
+    <button type="button" data-set="tr" aria-pressed="false">TR</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/hero_gag_s02.jpg" alt="A grey Istanbul street: a man in a suit stands in an apartment doorway, a plane tree on the left, a corner shop on the right." data-alt-en="A grey Istanbul street: a man in a suit stands in an apartment doorway, a plane tree on the left, a corner shop on the right." data-alt-tr="Gri bir İstanbul sokağı: takım elbiseli bir adam apartman kapısında duruyor, solda bir çınar, sağda bir bakkal." fetchpriority="high">
+  <p class="cap"><span class="en">GAG (Bird Terror), shot S02, approved first frame</span><span class="tr">GAG (Bird Terror), S02 planı, onaylı ilk kare</span></p>
+  <div class="in">
+    <p class="eyebrow"><span class="en">Director · AI films · Kalt Film, Istanbul</span><span class="tr">Yönetmen · Yapay zekâ filmleri · Kalt Film, İstanbul</span></p>
+    <h1>Okan Erünsal</h1>
+    <p class="line"><span class="en">I direct AI films the way I would shoot live action: a script, a 3D previz in Blender, and for most shots an approved first frame before any video.</span><span class="tr">Yapay zekâ filmlerini canlı çekim gibi yönetiyorum: senaryo, Blender'da 3D previz ve çoğu planda videodan önce onaylı bir ilk kare.</span></p>
+  </div>
+</header>
+
+<main>
+
+<section id="films">
+  <div class="sh"><h2><span class="en">Films</span><span class="tr">Filmler</span></h2><span>2026</span></div>
+
+  <article class="film">
+    <figure><img src="img/gag_poster.jpg" alt="GAG (Bird Terror) poster: a man's face framed in a hole of a giant lace doily, eyes peering through the other holes." data-alt-en="GAG (Bird Terror) poster: a man's face framed in a hole of a giant lace doily, eyes peering through the other holes." data-alt-tr="GAG (Bird Terror) afişi: dev bir dantel örtünün deliğinden bakan bir adamın yüzü, öteki deliklerden bakan gözler." loading="lazy"></figure>
+    <div class="body">
+      <div>
+        <h3>GAG<small>Bird Terror</small></h3>
+        <p class="meta"><span class="en">AI short film · 2026 · 3 min 13 s · framed for 21:9</span><span class="tr">Yapay zekâ kısa filmi · 2026 · 3 dk 13 sn · 21:9 hedef kadraj</span></p>
+      </div>
+      <div>
+        <p class="desc"><span class="en">A deadpan black comedy. A man who gets pooped on by the same crow every time he steps out of his building tries every remedy and finally picks up a saw, only to find he is the last person in the city who still minds.</span><span class="tr">Deadpan bir kara komedi. Binasından her çıkışında aynı karganın pisliğine hedef olan bir adam her çareyi dener, sonunda testereyi eline alır; ta ki şehirde bunu hâlâ dert eden son kişinin kendisi olduğunu fark edene kadar.</span></p>
+        <dl>
+          <dt><span class="en">Selections</span><span class="tr">Seçkiler</span></dt>
+          <dd>AI ZONE 2026 · Cine Prague AI Film Festival 2026 · M.AI International AI Short Film Festival (Cagliari)</dd>
+          <dt><span class="en">Tools</span><span class="tr">Araçlar</span></dt>
+          <dd>Blender, GPT Image, Seedream 5.0 lite, Seedance 2.5, Higgsfield Genjutsu, ElevenLabs, Treblo, Topaz Video, Premiere Pro</dd>
+          <dt><span class="en">Language</span><span class="tr">Dil</span></dt>
+          <dd><span class="en">Turkish, with Turkish and English subtitles</span><span class="tr">Türkçe; Türkçe ve İngilizce altyazı</span></dd>
+        </dl>
+        <p class="note"><span class="en">Currently on the festival circuit, so not publicly online.</span><span class="tr">Festival dolaşımında olduğu için herkese açık yayında değil.</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="film">
+    <figure><img src="img/santa_the_yes.jpg" alt="Santa on a snowy garden bench, children climbing on him and running around, fairy lights and a striped tent behind." data-alt-en="Santa on a snowy garden bench, children climbing on him and running around, fairy lights and a striped tent behind." data-alt-tr="Karlı bahçede bir bankta oturan Noel Baba, üstüne tırmanan ve etrafında koşan çocuklar, arkada ışık zincirleri ve çizgili bir çadır." loading="lazy"></figure>
+    <div class="body">
+      <div>
+        <h3>Sometimes You Should Say No<small>Santa the Yes</small></h3>
+        <p class="meta"><span class="en">AI short film · 2026 · 1 min 34 s · 4K</span><span class="tr">Yapay zekâ kısa filmi · 2026 · 1 dk 34 sn · 4K</span></p>
+      </div>
+      <div>
+        <p class="desc"><span class="en">A deadpan Christmas comedy. Santa can't say no to any kid. So the whole neighbourhood got every wish: a chocolate waterfall, a giant teddy bear, a nugget machine, a toy car for everyone. Then the parents came home.</span><span class="tr">Deadpan bir Noel komedisi. Noel Baba hiçbir çocuğa hayır diyemiyor. Bütün mahallenin her dileği gerçek oluyor: çikolata şelalesi, dev bir oyuncak ayı, nugget makinesi, herkese bir oyuncak araba. Sonra anne babalar eve dönüyor.</span></p>
+        <dl>
+          <dt><span class="en">Contest</span><span class="tr">Yarışma</span></dt>
+          <dd><span class="en">Made for the CapCut #4KforSeedance25 Christmas AI Film Challenge</span><span class="tr">CapCut #4KforSeedance25 Noel yapay zekâ filmi yarışması için yapıldı</span></dd>
+          <dt><span class="en">Tools</span><span class="tr">Araçlar</span></dt>
+          <dd><span class="en">Blender (previz), CapCut Video Studio, Seedream, Seedance 2.5 (draft and 4K), ElevenLabs (voice-over)</span><span class="tr">Blender (previz), CapCut Video Studio, Seedream, Seedance 2.5 (taslak ve 4K), ElevenLabs (dış ses)</span></dd>
+        </dl>
+        <div class="links">
+          <a class="btn acc" href="https://youtu.be/nzWuJ5Bx2nk" target="_blank" rel="noopener"><span class="en">Watch on YouTube</span><span class="tr">YouTube'da izle</span></a>
+          <a class="btn" href="https://www.instagram.com/reel/DgZYQf5vrrz/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="film">
+    <figure><img src="img/shh.jpg" alt="SHH spec ad cover: a dark dorm room with a bunk bed, a girl lying on each bunk, the one below awake and looking up; the shh logo and the line Quiet hours, our way." data-alt-en="SHH spec ad cover: a dark dorm room with a bunk bed, a girl lying on each bunk, the one below awake and looking up; the shh logo and the line Quiet hours, our way." data-alt-tr="SHH spec reklam kapağı: karanlık bir yatakhane odasında ranza, her katta yatan bir kız, alttaki uyanık ve yukarı bakıyor; shh logosu ve &quot;Quiet hours, our way.&quot; yazısı." loading="lazy"></figure>
+    <div class="body">
+      <div>
+        <h3>SHH<small><span class="en">Spec commercial</span><span class="tr">Spec reklam</span></small></h3>
+        <p class="meta"><span class="en">AI spec ad · 2026 · 1 min 26 s</span><span class="tr">Yapay zekâ spec reklam · 2026 · 1 dk 26 sn</span></p>
+      </div>
+      <div>
+        <p class="desc"><span class="en">A spec commercial for SHH (Silent Hours Headphones), a fictional brand of silent headphones, made for ElevenLabs' "The Year of More" contest. 57 Blender files over six days of production. The song and all sound were made in ElevenLabs.</span><span class="tr">Kurgusal bir sessiz kulaklık markası SHH (Silent Hours Headphones) için spec reklam; ElevenLabs'in "The Year of More" yarışması için yapıldı. Altı günlük üretimde 57 Blender dosyası. Şarkı ve bütün sesler ElevenLabs'te yapıldı.</span></p>
+        <dl>
+          <dt><span class="en">Tools</span><span class="tr">Araçlar</span></dt>
+          <dd><span class="en">Blender (previz, animatic), Seedream 5.5, Seedance 2.5, ElevenLabs</span><span class="tr">Blender (previz, animatik), Seedream 5.5, Seedance 2.5, ElevenLabs</span></dd>
+        </dl>
+        <div class="links">
+          <a class="btn acc" href="https://www.instagram.com/reels/DgBcFkThN6V/" target="_blank" rel="noopener"><span class="en">Watch on Instagram</span><span class="tr">Instagram'da izle</span></a>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="sopa" id="sopa">
+  <div class="wrap">
+    <div class="sh"><h2><span class="en">In development</span><span class="tr">Geliştirmede</span></h2><span><span class="en">TAIFF Talents 2026 finalist</span><span class="tr">TAIFF Talents 2026 finalisti</span></span></div>
+    <figure>
+      <img src="img/sopa_animatik.jpg" alt="Illustrated autumn field at sunset: a farmer in silhouette holds a carved stick whose tip rests on a landmine." data-alt-en="Illustrated autumn field at sunset: a farmer in silhouette holds a carved stick whose tip rests on a landmine." data-alt-tr="Gün batımında illüstrasyon bir sonbahar tarlası: siluet hâlinde bir çiftçi, ucu bir mayına basan oyma sopasını tutuyor." loading="lazy">
+    </figure>
+    <p class="fc"><span class="en">Frame from the SOPA animatic. The images are AI-generated test frames, not the finished film.</span><span class="tr">SOPA animatiğinden bir kare. Görseller yapay zekâ ile üretilmiş deneme kareleridir, bitmiş film değildir.</span></p>
+    <div class="film" style="margin-bottom:0">
+      <div class="body">
+        <div>
+          <h3>SOPA<small>The Stick</small></h3>
+          <p class="meta"><span class="en">Short fiction · dark fable · images made with AI</span><span class="tr">Kısa kurmaca · kara masal · görüntüler yapay zekâ ile</span></p>
+        </div>
+        <div>
+          <p class="desc"><span class="en">A farmer's stick is hand-carved, full of tiny mechanisms, and does every job for him. One day its tip comes to rest on a landmine. He could let go of the stick at any moment. It never occurs to him.</span><span class="tr">Bir çiftçinin elle oyulmuş, içi küçük mekanizmalarla dolu, her işini gördüğü bir sopası var. Bir gün sopanın ucu bir mayına basar. Sopayı bırakmak her an mümkündür. Aklına gelmez.</span></p>
+          <dl>
+            <dt><span class="en">Status</span><span class="tr">Durum</span></dt>
+            <dd><span class="en">Finalist, TAIFF Talents 2026. Production planned December 2026 to April 2027.</span><span class="tr">TAIFF Talents 2026 finalisti. Üretim planı: Aralık 2026 - Nisan 2027.</span></dd>
+            <dt><span class="en">Look</span><span class="tr">Görsel dil</span></dt>
+            <dd><span class="en">A flat, risograph-like illustrated world, limited palette, paper texture. Wide, almost static tableaux.</span><span class="tr">Risograph baskıyı andıran düz illüstrasyon, sınırlı renk, kâğıt dokusu. Geniş, neredeyse sabit tablolar.</span></dd>
+          </dl>
+          <blockquote><span class="en">"Making it with AI is not a coincidence: it is the most powerful tool in our hands right now, and I am one of the people who can't let go of it."</span><span class="tr">"Filmi yapay zekâ ile yapmak tesadüf değil. Şu an elimize geçen en güçlü alet bu. Ben de onu bırakamayanlardanım."</span></blockquote>
+          <div class="links">
+            <a class="btn acc" href="https://kaltfilm.github.io/sopa/" target="_blank" rel="noopener"><span class="en">Play with the stick</span><span class="tr">Sopayla oyna</span></a>
+          </div>
+          <p class="note"><span class="en">A playable piece of SOPA: tap the stick's tools, hold the tip.</span><span class="tr">SOPA'nın oynanabilir bir parçası: sopanın aletlerine dokun, ucunu basılı tut.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="sh"><h2><span class="en">Method</span><span class="tr">Yöntem</span></h2><span><span class="en">Previz first</span><span class="tr">Önce previz</span></span></div>
+  <p class="lead"><span class="en">Previz <em>first.</em></span><span class="tr">Önce <em>previz.</em></span></p>
+  <p class="intro"><span class="en">I don't look for the camera angle by generating video. As a rule, I decide it in 3D before any video credit is spent.</span><span class="tr">Kamera açısını video üreterek aramıyorum. Kural olarak, video kredisi harcanmadan önce 3D'de karar veriyorum.</span></p>
+
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4><span class="en">Script</span><span class="tr">Senaryo</span></h4><p><span class="en">Written and rewritten before production. GAG's script went through 16 versions.</span><span class="tr">Üretimden önce yazılıp yeniden yazılıyor. GAG'ın senaryosu 16 versiyondan geçti.</span></p></div>
+    <div class="step"><div class="n">02</div><h4><span class="en">Shot list</span><span class="tr">Plan listesi</span></h4><p><span class="en">Shot by shot: what happens, lens, camera position, duration.</span><span class="tr">Plan plan: ne oluyor, lens, kamera yeri, süre.</span></p></div>
+    <div class="step key"><div class="n">03</div><h4><span class="en">3D previz</span><span class="tr">3D previz</span></h4><p><span class="en">The location is built in Blender. Camera, lens, who stands where. I set the final angles myself.</span><span class="tr">Mekân Blender'da kuruluyor. Kamera, lens, kim nerede. Son açıları kendim kuruyorum.</span></p></div>
+    <div class="step key"><div class="n">04</div><h4><span class="en">First frame</span><span class="tr">İlk kare</span></h4><p><span class="en">For most shots, one still built to the previz layout, with an empty location for style. Approved next to its previz frame.</span><span class="tr">Çoğu planda bir kare; previz yerleşimine göre, stil için boş mekânla. Previz karesinin yanında onaylanıyor.</span></p></div>
+    <div class="step"><div class="n">05</div><h4><span class="en">Video</span><span class="tr">Video</span></h4><p><span class="en">For most shots it starts from the approved first frame. Movement and acting are written in words.</span><span class="tr">Çoğu planda onaylı ilk kareden başlıyor. Hareket ve oyunculuk sözle yazılıyor.</span></p></div>
+    <div class="step"><div class="n">06</div><h4><span class="en">Edit and sound</span><span class="tr">Kurgu ve ses</span></h4><p><span class="en">I cut it myself in Premiere and build the pace and the sound.</span><span class="tr">Premiere'de kendim kesiyorum; tempoyu ve sesi kuruyorum.</span></p></div>
+  </div>
+
+  <div class="pair">
+    <div class="pm"><span class="pf">GAG</span><span class="pc"><span class="en">Shot S01 · 22 mm · hallway</span><span class="tr">S01 planı · 22 mm · apartman holü</span></span></div>
+    <div class="frames">
+      <figure class="r219"><img src="img/gag_s01_previz.jpg" alt="Blender previz: grey hallway with mailboxes, glass door and mirror." data-alt-en="Blender previz: grey hallway with mailboxes, glass door and mirror." data-alt-tr="Blender previzi: posta kutuları, cam kapı ve aynası olan gri bir apartman holü." loading="lazy"><span class="tag">Previz</span></figure>
+      <figure class="r219"><img src="img/gag_s01_final.jpg" alt="Approved first frame: the man in a suit at the glass door, mailboxes on the left, his reflection in the mirror." data-alt-en="Approved first frame: the man in a suit at the glass door, mailboxes on the left, his reflection in the mirror." data-alt-tr="Onaylı ilk kare: cam kapının önünde takım elbiseli adam, solda posta kutuları, aynada yansıması." loading="lazy"><span class="tag f"><span class="en">Approved first frame</span><span class="tr">Onaylı ilk kare</span></span></figure>
+    </div>
+    <p><span class="en">Fixed camera from deep in the hall, across to the door. Mailboxes, glass door and mirror were placed in the Blender previz first.</span><span class="tr">Holün derininden kapıya bakan sabit kamera. Posta kutuları, cam kapı ve ayna önce Blender previzinde yerleştirildi.</span></p>
+  </div>
+
+  <div class="pair">
+    <div class="pm"><span class="pf">SHH</span><span class="pc"><span class="en">Shot P04 · top angle · night one</span><span class="tr">P04 planı · üst açı · birinci gece</span></span></div>
+    <div class="frames">
+      <figure class="r169"><img src="img/shh_p04_previz.jpg" alt="Blender previz: high angle over a bunk bed with grey mannequins." data-alt-en="Blender previz: high angle over a bunk bed with grey mannequins." data-alt-tr="Blender previzi: gri mankenlerin yattığı ranzaya yukarıdan bakan açı." loading="lazy"><span class="tag">Previz</span></figure>
+      <figure class="r169"><img src="img/shh_p04_final.jpg" alt="Approved first frame: the same high angle over the bunk bed at night. Mira lies on the upper bunk, her hand by the steel rail; in this shot she answers Deniz's knocks from below." data-alt-en="Approved first frame: the same high angle over the bunk bed at night. Mira lies on the upper bunk, her hand by the steel rail; in this shot she answers Deniz's knocks from below." data-alt-tr="Onaylı ilk kare: geceleyin ranzaya aynı yüksek açı. Mira üst ranzada yatıyor, eli çelik korkuluğun yanında; bu planda alttaki Deniz'in vuruşlarına cevap veriyor." loading="lazy"><span class="tag f"><span class="en">Approved first frame</span><span class="tr">Onaylı ilk kare</span></span></figure>
+    </div>
+    <p><span class="en">High angle past the top bunk down to the lower bed. The previz gives the camera and the layout only. The prompt tells the model to ignore the mannequins' poses.</span><span class="tr">Üst ranzanın yanından alt yatağa bakan yüksek açı. Previz yalnızca kamerayı ve yerleşimi veriyor. Prompt, modele mankenlerin pozlarını yok saymasını söylüyor.</span></p>
+  </div>
+
+  <div class="pair">
+    <div class="pm"><span class="pf">Santa the Yes</span><span class="pc"><span class="en">Shot P06 · 24 mm · toy car POV</span><span class="tr">P06 planı · 24 mm · oyuncak araba POV</span></span></div>
+    <div class="frames">
+      <figure class="r169"><img src="img/sssn_p06_previz.jpg" alt="Blender previz: the steering wheel of a toy car, giant candy canes and the family house in the background." data-alt-en="Blender previz: the steering wheel of a toy car, giant candy canes and the family house in the background." data-alt-tr="Blender previzi: oyuncak arabanın direksiyonu, dev şeker bastonlar ve arkada ailenin evi." loading="lazy"><span class="tag">Previz</span></figure>
+      <figure class="r169"><img src="img/sssn_p06_final.jpg" alt="Approved first frame: a child's mittened hands on a red toy car's wheel in the snowy front garden, a giant candy cane, two running kids, the house, and the teddy bear's fur at the right edge." data-alt-en="Approved first frame: a child's mittened hands on a red toy car's wheel in the snowy front garden, a giant candy cane, two running kids, the house, and the teddy bear's fur at the right edge." data-alt-tr="Onaylı ilk kare: karlı ön bahçede kırmızı oyuncak arabanın direksiyonunda bir çocuğun eldivenli elleri, dev bir şeker baston, koşan iki çocuk, ev ve sağ kenarda oyuncak ayının tüyleri." loading="lazy"><span class="tag f"><span class="en">Approved first frame</span><span class="tr">Onaylı ilk kare</span></span></figure>
+    </div>
+    <p><span class="en">The previz frame was the layout reference: wheel, candy cane, two running kids, house, the bear on the right edge. The first frame was approved after one edit.</span><span class="tr">Previz karesi yerleşim referansıydı: direksiyon, şeker baston, koşan iki çocuk, ev, sağ kenarda ayıcık. İlk kare bir düzeltmeden sonra onaylandı.</span></p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sh"><h2><span class="en">About</span><span class="tr">Hakkında</span></h2><span>Kalt Film</span></div>
+  <div class="about">
+    <img src="img/okan.jpg" alt="Portrait of Okan Erünsal, arms crossed, in a black shirt." data-alt-en="Portrait of Okan Erünsal, arms crossed, in a black shirt." data-alt-tr="Okan Erünsal'ın portresi, kolları kavuşturulmuş, siyah gömlekli." loading="lazy">
+    <div>
+      <div class="en">
+        <p>Okan Erünsal is a writer and director based in Istanbul. He graduated in Radio, Cinema and Television from Istanbul University. With producer Aslıhan Örün he co-founded Kalt Film, which makes rights-based projects for civil society organisations.</p>
+        <p>His short documentary Blue Butterfly (Mavi Kelebek) won Best Short Documentary at the Anaheim Film Festival. He wrote and directed the shorts Had (The Border) and Not in a Million Years (Hiçbir Türlü) with support from the Turkish Ministry of Culture and Tourism. His first feature project, It's Not Good For You (Bu Size İyi Gelmiyor), received the Ministry's screenplay development grant and was developed at M2 Film Lab and TorinoFilmLab's TFL Next 2026.</p>
+        <p>He now also makes AI short films. His deadpan black comedy GAG (Bird Terror) was selected for AI ZONE, Cine Prague AI Film Festival and M.AI International AI Short Film Festival. His AI short film project Sopa is a finalist at TAIFF Talents 2026. He plans his films with a script and a 3D previz in Blender, and mostly generates video from approved first frames.</p>
+      </div>
+      <div class="tr">
+        <p>Okan Erünsal, İstanbul'da yaşayan bir senarist ve yönetmen. İstanbul Üniversitesi Radyo, Sinema ve Televizyon bölümünden mezun oldu. Yapımcı Aslıhan Örün'le birlikte Kalt Film'i kurdu; şirket sivil toplum kuruluşları için hak temelli projeler üretiyor.</p>
+        <p>Kısa belgeseli Mavi Kelebek, Anaheim Film Festivali'nde En İyi Kısa Belgesel ödülünü aldı. Had ve Hiçbir Türlü kısa filmlerini Kültür ve Turizm Bakanlığı desteğiyle yazıp yönetti. İlk uzun metraj projesi Bu Size İyi Gelmiyor, Bakanlığın senaryo geliştirme desteğini aldı; proje M2 Film Lab ve TorinoFilmLab TFL Next 2026 programlarında geliştirildi.</p>
+        <p>Son dönemde yapay zekâ ile kısa filmler yapıyor. Deadpan kara komedi GAG (Bird Terror) AI ZONE, Cine Prague AI Film Festival ve M.AI International AI Short Film Festival seçkilerine girdi. Yapay zekâ ile üretilecek kısa film projesi Sopa, TAIFF Talents 2026'da finale kaldı. Filmlerini senaryo ve Blender'da 3D previz ile planlıyor; videoyu çoğunlukla onaylı ilk karelerden üretiyor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="sh"><h2><span class="en">Contact</span><span class="tr">İletişim</span></h2><span><span class="en">Brands, platforms, festivals, funds</span><span class="tr">Markalar, platformlar, festivaller, fonlar</span></span></div>
+  <p class="big"><a href="mailto:okanerunsal@kaltfilm.com">okanerunsal@kaltfilm.com</a></p>
+  <ul>
+    <li><a href="https://instagram.com/probablyokan" target="_blank" rel="noopener">Instagram · @probablyokan</a></li>
+    <li><a href="https://kaltfilm.com" target="_blank" rel="noopener">kaltfilm.com</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 Okan Erünsal · Kalt Film, Istanbul</span>
+  <span><span class="en">Film stills are AI-generated; previz frames are Blender renders.</span><span class="tr">Film kareleri yapay zekâ ile üretildi; previz kareleri Blender çıktısıdır.</span></span>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var titles = {en:'Okan Erünsal · AI films', tr:'Okan Erünsal · Yapay zekâ filmleri'};
+  function set(l){
+    if(l!=='en' && l!=='tr') l='en';
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    document.title = titles[l];
+    var im = document.querySelectorAll('img[data-alt-'+l+']');
+    for(var j=0;j<im.length;j++) im[j].setAttribute('alt', im[j].getAttribute('data-alt-'+l));
+    var b = document.querySelectorAll('.lang button');
+    for(var i=0;i<b.length;i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-set')===l ? 'true':'false');
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+  var q = (location.search.match(/[?&]lang=(en|tr)/)||[])[1];
+  var saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
+  set(q || saved || 'en');
+  var b = document.querySelectorAll('.lang button');
+  for(var i=0;i<b.length;i++) b[i].addEventListener('click', function(){ set(this.getAttribute('data-set')); });
+})();
+</script>
+</body>
+</html>
